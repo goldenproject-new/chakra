@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О чём кричит твоё тело — результаты «энергетического МРТ» и вся правда о чакрах</title>
+<style>
+  :root{
+    --bg:#faf6ef; --card:#fffdf9; --line:#e6dcc8;
+    --mystic:#5b3b7a; --mystic-soft:#f1eaf7;
+    --gold:#b8863b; --gold-soft:#f7ecd8;
+    --muted:#8a8071; --text:#3a332d; --accent:#7a4d17; --accent-soft:#fbeee0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(184,134,59,.07), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(91,59,122,.07), transparent 40%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+  }
+  .container{max-width:920px;margin:0 auto;padding:0 20px 80px;}
+  header.page-header{text-align:center;padding:50px 20px 26px;}
+  .kicker{color:var(--gold);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;}
+  h1.title{color:var(--mystic);font-size:1.8rem;margin:10px 0 8px;line-height:1.3;}
+  header.page-header p{color:var(--muted);font-size:1rem;max-width:600px;margin:0 auto;}
+
+  nav.tabbar{
+    position:sticky;top:0;z-index:10;
+    background:rgba(250,246,239,.94);backdrop-filter:blur(6px);
+    display:grid;grid-template-columns:repeat(4, 1fr);gap:8px;
+    padding:14px 0 16px;border-bottom:1px solid var(--line);margin-bottom:30px;
+  }
+  .tab-btn{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 8px;font-size:.82rem;color:var(--text);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:all .15s ease;text-align:center;line-height:1.2;
+  }
+  .tab-btn .ic{font-size:1rem;}
+  .tab-btn:hover{border-color:var(--gold);}
+  .tab-btn.active{background:var(--mystic);color:#fff;border-color:var(--mystic);font-weight:600;}
+
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;animation:fadein .35s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .section-title{color:var(--mystic);font-size:1.3rem;margin:0 0 14px;display:flex;align-items:center;gap:8px;}
+  .section-note{color:var(--muted);font-size:.92rem;margin:0 0 22px;}
+
+  .meta-box{
+    background:var(--mystic-soft);border-radius:14px;padding:18px 22px;
+    font-size:.92rem;color:var(--mystic);margin-bottom:26px;
+  }
+
+  .narrative-block{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 26px;margin-bottom:20px;
+  }
+  .narrative-block .kicker{display:block;margin-bottom:6px;}
+  .narrative-block h4{margin:0 0 10px;color:var(--mystic);font-size:1.08rem;}
+  .narrative-block p{margin:0 0 10px;font-size:.95rem;}
+  .narrative-block p:last-child{margin-bottom:0;}
+
+  .pull-quote{
+    border-left:3px solid var(--gold);padding:6px 0 6px 16px;margin:14px 0;
+    font-style:italic;color:var(--accent);font-size:.95rem;
+  }
+
+  /* chakra cards */
+  .chakra-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 26px;margin-bottom:18px;position:relative;border-left:5px solid var(--dot,#b8863b);
+  }
+  .chakra-card .c-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .chakra-card .dot{width:20px;height:20px;border-radius:50%;background:var(--dot,#b8863b);flex:0 0 auto;box-shadow:0 0 0 4px color-mix(in srgb, var(--dot,#b8863b) 18%, transparent);}
+  .chakra-card h4{margin:0;color:var(--mystic);font-size:1.1rem;}
+  .chakra-card h4 span{color:var(--muted);font-weight:400;font-size:.85rem;}
+  .chakra-card .field{margin-top:10px;font-size:.92rem;}
+  .chakra-card .field b{color:var(--accent);}
+
+  table.pricetable{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px;}
+  table.pricetable th{text-align:left;background:var(--mystic-soft);color:var(--mystic);padding:9px 10px;border:1px solid var(--line);}
+  table.pricetable td{padding:9px 10px;border:1px solid var(--line);vertical-align:top;color:var(--text);}
+
+  .fact-list{margin:0;padding-left:0;list-style:none;}
+  .fact-list li{display:flex;gap:12px;margin-bottom:12px;font-size:.95rem;color:var(--text);align-items:flex-start;}
+  .fact-list li .b{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:7px;}
+
+  .final-note{
+    background:var(--mystic-soft);border-radius:14px;padding:20px 24px;margin-top:22px;
+    font-size:.95rem;color:var(--mystic);
+  }
+
+  .cta-box{
+    background:var(--card);border:1px solid var(--gold);border-radius:16px;
+    padding:26px 28px;text-align:center;
+  }
+  .cta-box .icon{font-size:2rem;margin-bottom:10px;}
+  .cta-box h4{margin:0 0 10px;color:var(--mystic);font-size:1.15rem;}
+  .cta-box p{margin:0 0 10px;font-size:.95rem;color:var(--text);}
+  .cta-box a.contact-link{
+    display:inline-block;margin-top:10px;padding:12px 26px;background:var(--mystic);color:#fff;
+    border-radius:30px;text-decoration:none;font-weight:600;font-size:.95rem;
+  }
+  .cta-box a.contact-link:hover{background:var(--accent);}
+  .free-note{
+    margin-top:18px;background:var(--accent-soft);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:14px 18px;font-size:.9rem;color:var(--accent);text-align:left;
+  }
+
+  .divider{text-align:center;color:var(--gold);margin:32px 0;font-size:1.1rem;letter-spacing:.3em;}
+  footer.page-footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:50px;}
+
+  .msg-row{display:flex;justify-content:center;gap:16px;margin-top:18px;flex-wrap:wrap;}
+  .msg-btn{
+    display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:30px;
+    background:var(--mystic);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;
+    transition:background .15s ease;
+  }
+  .msg-btn:hover{background:var(--accent);}
+  .msg-btn svg{width:20px;height:20px;flex:0 0 auto;}
+  .msg-btn.tg{background:#29a3e0;}
+  .msg-btn.tg:hover{background:#1c86bd;}
+  .msg-btn.max{background:#8b5cf6;}
+  .msg-btn.max:hover{background:#7040d0;}
+  .msg-btn.vk{background:#4a76a8;}
+  .msg-btn.vk:hover{background:#3a5f89;}
+  .footer-msg-row{display:flex;justify-content:center;gap:14px;margin-top:12px;flex-wrap:wrap;}
+  .footer-msg-row a{
+    display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:var(--mystic-soft);color:var(--mystic);text-decoration:none;
+  }
+  .footer-msg-row a svg{width:17px;height:17px;}
+
+  @media (max-width:640px){
+    nav.tabbar{grid-template-columns:repeat(2, 1fr);}
+    .tab-btn{font-size:.76rem;padding:9px 6px;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="page-header">
+    <div class="kicker">✦ Катя · отлив воском ✦</div>
+    <h1 class="title">О чём кричит твоё тело?</h1>
+    <p>Результаты «энергетического МРТ» и вся правда о чакрах</p>
+  </header>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true"><span class="ic">🔮</span>Обзор</button>
+    <button class="tab-btn" data-tab="chakras" role="tab" aria-selected="false"><span class="ic">🌈</span>7 чакр</button>
+    <button class="tab-btn" data-tab="diagnostics" role="tab" aria-selected="false"><span class="ic">🕯️</span>Диагностика воском</button>
+    <button class="tab-btn" data-tab="cta" role="tab" aria-selected="false"><span class="ic">📩</span>Запись</button>
+  </nav>
+
+  <!-- ============ TAB: OVERVIEW ============ -->
+  <section class="tab-panel active" id="tab-overview">
+    <h3 class="section-title"><span>🔮</span> Тело не врёт</h3>
+    <div class="narrative-block">
+      <p>Вы можете годами ходить по врачам, сдавать анализы и пить витамины, но продолжать засыпать без сил. Вы можете биться головой о финансовый потолок, менять работы, но всё равно оставаться в долгах.</p>
+      <div class="pull-quote">Тело не врёт. Оно всегда кричит первым.</div>
+      <p>Когда в нашей энергосистеме (чакрах) происходит сбой, энергия перестаёт течь свободно. На тонком плане образуется затор. Если этот блок не убрать вовремя, он опускается на физический уровень и проявляется как болезнь или тотальный застой в жизни.</p>
+      <p>Проверьте себя прямо сейчас — как ваши энергетические центры сигнализируют о проблемах.</p>
+    </div>
+  </section>
+
+  <!-- ============ TAB: CHAKRAS ============ -->
+  <section class="tab-panel" id="tab-chakras">
+    <h3 class="section-title"><span>🌈</span> 7 энергетических центров</h3>
+    <p class="section-note">Для каждой чакры — чем блокируется, как это проявляется в теле, и что можно сделать самостоятельно.</p>
+
+    <div class="chakra-card" style="--dot:#d84b3a;">
+      <div class="c-head"><span class="dot"></span><h4>🔴 Корень <span>(Муладхара) — твоя безопасность и право жить</span></h4></div>
+      <div class="field"><b>Чем блокируется:</b> страхом завтрашнего дня, тревожностью, потерей опоры.</div>
+      <div class="field"><b>Как реагирует тело:</b> боль в суставах, хрупкость костей, ломкость ногтей. Кажется, что земля уходит из-под ног.</div>
+      <div class="field"><b>Земная помощь:</b> начните с базы — режим сна, заземление (ходите босиком по траве/песку), чёткий распорядок дня.</div>
+    </div>
+
+    <div class="chakra-card" style="--dot:#e08a2e;">
+      <div class="c-head"><span class="dot"></span><h4>🟠 Лоно <span>(Свадхистана) — твоё «хочу», удовольствие и деньги</span></h4></div>
+      <div class="field"><b>Чем блокируется:</b> чувством вины, обидами на родителей, жёстким контролем всего и вся.</div>
+      <div class="field"><b>Как реагирует тело:</b> проблемы по-женски (эндометриоз, кисты), бесплодие, сексуальный холод, сбои в работе кишечника.</div>
+      <div class="field"><b>Земная помощь:</b> учитесь отпускать контроль, бережно и безоговорочно принимайте своё тело, разрешайте себе чувствовать и желать.</div>
+    </div>
+
+    <div class="chakra-card" style="--dot:#e0c22e;">
+      <div class="c-head"><span class="dot"></span><h4>🟡 Сила <span>(Манипура) — твоя воля, статус и проявление в мире</span></h4></div>
+      <div class="field"><b>Чем блокируется:</b> стыдом, неуверенностью в себе, ленью. Жадность и эгоизм сжимают этот центр до размера песчинки.</div>
+      <div class="field"><b>Как реагирует тело:</b> низкая самооценка, гастриты, язвы, проблемы с пищеварением. Финансовый тупик.</div>
+      <div class="field"><b>Земная помощь:</b> спорт, активные действия вопреки страху, здоровое питание. Часто здесь требуется глубокая энергетическая помощь специалиста.</div>
+    </div>
+
+    <div class="chakra-card" style="--dot:#4a9a5a;">
+      <div class="c-head"><span class="dot"></span><h4>🟢 Сердце <span>(Анахата) — твоя способность любить и доверять</span></h4></div>
+      <div class="field"><b>Чем блокируется:</b> печалью, душевной болью, разбитым сердцем и старыми обидами.</div>
+      <div class="field"><b>Как реагирует тело:</b> давление, проблемы со щитовидкой, сердцем и лёгкими. Ощущение тяжести в груди, будто тяжело дышать.</div>
+      <div class="field"><b>Земная помощь:</b> учитесь отдавать тепло и принимать его без условий, будьте честны с собой, убирайте из окружения токсичных людей.</div>
+    </div>
+
+    <div class="chakra-card" style="--dot:#3a9ab0;">
+      <div class="c-head"><span class="dot"></span><h4>💎 Горло <span>(Вишудха) — твой голос, творчество и самореализация</span></h4></div>
+      <div class="field"><b>Чем блокируется:</b> невысказанностью, ложью себе, страхом осуждения.</div>
+      <div class="field"><b>Как реагирует тело:</b> постоянный «ком» в горле, ангины, проблемы со щитовидкой, зажимы в плечах, сколиоз.</div>
+      <div class="field"><b>Земная помощь:</b> говорите свою правду вслух. Пойте, пишите тексты, заявляйте о своих границах и не молчите, когда вам больно.</div>
+    </div>
+
+    <div class="chakra-card" style="--dot:#3b5fc4;">
+      <div class="c-head"><span class="dot"></span><h4>🔵 Разум <span>(Аджна) — твоя интуиция и ясное видение пути</span></h4></div>
+      <div class="field"><b>Чем блокируется:</b> иллюзиями, бесконечной мыслемешалкой, сомнениями.</div>
+      <div class="field"><b>Как реагирует тело:</b> головные боли, мигрени, панические атаки, шум в ушах, проблемы со зрением.</div>
+      <div class="field"><b>Земная помощь:</b> развивайте осознанность, отключайте гаджеты за час до сна, доверяйте первому импульсу своей интуиции.</div>
+    </div>
+
+    <div class="chakra-card" style="--dot:#7a4bb0;">
+      <div class="c-head"><span class="dot"></span><h4>🟣 Дух <span>(Сахасрара) — твоя связь с Мирозданием</span></h4></div>
+      <div class="field"><b>Чем блокируется:</b> отрицанием духовного, уходом только в материальное, гневом и вредными привычками.</div>
+      <div class="field"><b>Как реагирует тело:</b> туман в голове, депрессия, аутоиммунные расстройства, хроническая усталость.</div>
+      <div class="field"><b>Земная помощь:</b> медитации, гармонизация пространства вокруг себя, чистые мысли и отказ от разрушающих привычек.</div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: DIAGNOSTICS ============ -->
+  <section class="tab-panel" id="tab-diagnostics">
+    <h3 class="section-title"><span>🕯️</span> Как наглядно увидеть свои блоки и убрать их?</h3>
+
+    <div class="narrative-block">
+      <p>Вы можете бесконечно анализировать свои проблемы, но гораздо эффективнее — сделать «энергетическое МРТ» вашего поля. Я не гадаю и не продаю иллюзии — я использую древний метод восковой диагностики.</p>
+      <div class="pull-quote">Это своего рода «энергетическое МРТ» вашего биополя.</div>
+      <p>Я использую только медовый воск из Волгограда — это принципиально: он не содержит лишних примесей и максимально чисто «считывает» ваше поле. Расплавленный воск, вылитый через старинный ключ или серп, застывает в воде и наглядно показывает все энергетические засоры и блоки на ваших чакрах.</p>
+    </div>
+
+    <h4 style="color:var(--mystic);margin:26px 0 14px;">Что может показать такая диагностика</h4>
+    <ul class="fact-list">
+      <li><span class="b"></span>Наличие любовной магии (привороты, присушки, привязки)</li>
+      <li><span class="b"></span>Энергетических паразитов и сущностей в поле</li>
+      <li><span class="b"></span>Родовой негатив, тянущийся от предков</li>
+      <li><span class="b"></span>Порчи на болезни, закрытие дорог и финансы</li>
+      <li><span class="b"></span>Качество вашей естественной защиты или результат проведённых ранее чисток</li>
+    </ul>
+
+    <div class="final-note">
+      <b>Главный рабочий принцип — кристальная честность.</b> Если отливка чистая, а расклад показывает, что ваше поле в порядке — я прямо скажу вам об этом, верну деньги и просто дам рекомендации по сохранению энергии. Я никогда не лечу то, что не болит.
+    </div>
+  </section>
+
+  <!-- ============ TAB: CTA ============ -->
+  <section class="tab-panel" id="tab-cta">
+    <h3 class="section-title"><span>📩</span> Запись на диагностику</h3>
+
+    <div class="cta-box">
+      <div class="icon">🗓</div>
+      <h4>Приглашаю вас на индивидуальную диагностику чакр</h4>
+      <p>Мы найдём причину утечки ваших сил, подсветим скрытые зажимы и вернём вам контроль над вашей жизнью.</p>
+      <p>Для записи пишите мне лично:</p>
+      <div class="msg-row">
+        <a class="msg-btn tg" href="https://t.me/Ekaterina110788" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.4c.26-1.1-.83-2-1.85-1.57L2.7 10.1c-1.13.46-1.1 2.08.04 2.5l4.28 1.56 1.66 5.36c.24.77 1.2 1.03 1.8.48l2.55-2.35 4.4 3.25c.86.63 2.1.17 2.35-.87l3.16-15.63zM8.6 13.1l9.3-6.02c.3-.19.6.2.35.44l-7.6 6.9-.3 3.2-1.35-3.5-.4-1.02z"/></svg>
+          Telegram
+        </a>
+        <a class="msg-btn max" href="https://max.ru/u/f9LHodD0cOISh6N1JgHqr2uDu3piaCys_PiqBT-gRLjTB8dWCNtUTUYYL-Y" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.6 1.23 4.94 3.2 6.58-.1.94-.42 2.4-1.2 3.92 0 0 2.1-.3 4.06-1.6 1.2.4 2.53.6 3.94.6 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-3.1 12.4V8.6l3.1 3.5 3.1-3.5v5.8h-1.55V11.3l-1.55 1.9-1.55-1.9v3.1H8.9z"/></svg>
+          MAX
+        </a>
+        <a class="msg-btn vk" href="http://vk.ru/id26645955" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 17.7c-6.5 0-10.2-4.5-10.35-11.9h3.24c.1 5.4 2.5 7.7 4.4 8.17v-8.17h3.05v4.7c1.87-.2 3.83-2.33 4.5-4.7h3.04c-.5 2.9-2.63 5.03-4.13 5.9 1.5.7 3.92 2.56 4.85 5.99h-3.35c-.72-2.25-2.5-4-4.9-4.24v4.24h-.35z"/></svg>
+          ВКонтакте
+        </a>
+      </div>
+      <div class="free-note">
+        <b>❗️ Важно:</b> диагностика для детей (до 15 лет) проводится полностью бесплатно. Как мама четырёх сыновей, я знаю, насколько уязвимо детское поле к стрессам и маминой тревоге. Я диагностирую детей безвозмездно, чтобы каждая мама спала спокойно.
+      </div>
+    </div>
+
+    <div class="divider">♾</div>
+    <p style="text-align:center;color:var(--mystic);font-size:1.05rem;">Да будет Вам во Благо! 🕯💚</p>
+  </section>
+
+  <div class="divider">☽ · ✦ · ☾</div>
+  <footer class="page-footer">
+    <div>Для записи на диагностику:</div>
+    <div class="footer-msg-row">
+      <a href="https://t.me/Ekaterina110788" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.4c.26-1.1-.83-2-1.85-1.57L2.7 10.1c-1.13.46-1.1 2.08.04 2.5l4.28 1.56 1.66 5.36c.24.77 1.2 1.03 1.8.48l2.55-2.35 4.4 3.25c.86.63 2.1.17 2.35-.87l3.16-15.63zM8.6 13.1l9.3-6.02c.3-.19.6.2.35.44l-7.6 6.9-.3 3.2-1.35-3.5-.4-1.02z"/></svg>
+      </a>
+      <a href="https://max.ru/u/f9LHodD0cOISh6N1JgHqr2uDu3piaCys_PiqBT-gRLjTB8dWCNtUTUYYL-Y" target="_blank" rel="noopener" aria-label="MAX" title="MAX">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.6 1.23 4.94 3.2 6.58-.1.94-.42 2.4-1.2 3.92 0 0 2.1-.3 4.06-1.6 1.2.4 2.53.6 3.94.6 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-3.1 12.4V8.6l3.1 3.5 3.1-3.5v5.8h-1.55V11.3l-1.55 1.9-1.55-1.9v3.1H8.9z"/></svg>
+      </a>
+      <a href="http://vk.ru/id26645955" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 17.7c-6.5 0-10.2-4.5-10.35-11.9h3.24c.1 5.4 2.5 7.7 4.4 8.17v-8.17h3.05v4.7c1.87-.2 3.83-2.33 4.5-4.7h3.04c-.5 2.9-2.63 5.03-4.13 5.9 1.5.7 3.92 2.56 4.85 5.99h-3.35c-.72-2.25-2.5-4-4.9-4.24v4.24h-.35z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var tabs = document.querySelectorAll('.tab-btn');
+    var panels = {
+      overview: document.getElementById('tab-overview'),
+      chakras: document.getElementById('tab-chakras'),
+      diagnostics: document.getElementById('tab-diagnostics'),
+      cta: document.getElementById('tab-cta')
+    };
+    tabs.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var key = btn.getAttribute('data-tab');
+        tabs.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+        Object.keys(panels).forEach(function(k){ panels[k].classList.remove('active'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+        panels[key].classList.add('active');
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
